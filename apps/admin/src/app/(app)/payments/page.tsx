@@ -130,7 +130,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
                       <div className="text-xs text-muted-foreground">{p.delivery?.customer_name}</div>
                     </TableCell>
                     <TableCell>{PAYMENT_METHOD_LABELS[p.method]}</TableCell>
-                    <TableCell>{p.recordedBy?.full_name ?? "—"}</TableCell>
+                    <TableCell>{p.recordedBy?.full_name ?? (p.method === "QPAY" ? "Систем (QPay)" : "—")}</TableCell>
                     <TableCell className={`tabular text-right font-medium ${p.voided_at ? "line-through" : ""}`}>
                       {formatMNT(p.amount)}
                     </TableCell>

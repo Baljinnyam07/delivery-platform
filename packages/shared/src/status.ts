@@ -30,6 +30,7 @@ export const PAYMENT_STATUS_META: Record<
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   CASH: "Бэлэн",
   BANK_TRANSFER: "Дансаар",
+  QPAY: "QPay",
 };
 
 export const USER_ROLE_LABELS: Record<UserRole, string> = {

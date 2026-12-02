@@ -209,7 +209,8 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
                 <>
                   <Row label="Хэлбэр">{PAYMENT_METHOD_LABELS[activePayment.method]}</Row>
                   <Row label="Бүртгэсэн">
-                    {detail.people[activePayment.recorded_by]?.full_name} · {formatDateTime(activePayment.recorded_at)}
+                    {/* QPay payments are recorded by the NEKO website, not a person. */}
+                    {activePayment.recorded_by ? detail.people[activePayment.recorded_by]?.full_name : "Систем (QPay)"} · {formatDateTime(activePayment.recorded_at)}
                   </Row>
                 </>
               ) : null}

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PAYMENT_METHODS } from "../enums";
+import { MANUAL_PAYMENT_METHODS } from "../enums";
 import { MSG, amountSchema, idSchema, optionalText, requiredText } from "./common";
 
 export const MSG_PRODUCT = {
@@ -79,6 +79,6 @@ export const deliveryCreateExtrasSchema = z.object({
   /** null → computed from items by the database. */
   amount_override: amountSchema.nullish().transform((v) => v ?? null),
   /** Set when the customer has already paid (prepaid). */
-  prepaid_method: z.enum(PAYMENT_METHODS, MSG.required).nullish().transform((v) => v ?? null),
+  prepaid_method: z.enum(MANUAL_PAYMENT_METHODS, MSG.required).nullish().transform((v) => v ?? null),
 });
 export type DeliveryCreateExtrasInput = z.input<typeof deliveryCreateExtrasSchema>;

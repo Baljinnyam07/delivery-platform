@@ -160,7 +160,7 @@ export async function getDeliveryDetail(id: string) {
     for (const v of [a.started_by, a.ended_by, a.previous_courier_id]) if (v) ids.add(v);
   }
   for (const p of payments.data ?? []) {
-    ids.add(p.recorded_by);
+    if (p.recorded_by) ids.add(p.recorded_by);
     if (p.voided_by) ids.add(p.voided_by);
   }
   if (delivery.data.created_by) ids.add(delivery.data.created_by);

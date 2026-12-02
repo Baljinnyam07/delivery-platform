@@ -36,7 +36,7 @@ export async function listPayments(range: DateRange, method: PaymentMethod | nul
 
   return (data ?? []).map((p) => ({
     ...p,
-    recordedBy: byId.get(p.recorded_by) ?? null,
+    recordedBy: p.recorded_by ? (byId.get(p.recorded_by) ?? null) : null,
     voidedBy: p.voided_by ? (byId.get(p.voided_by)?.full_name ?? null) : null,
   }));
 }

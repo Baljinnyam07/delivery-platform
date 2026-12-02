@@ -23,6 +23,12 @@ export const RPC_ERROR_MESSAGES = {
   PRODUCT_NOT_FOUND: "Бараа олдсонгүй эсвэл идэвхгүй байна.",
   NOT_ENOUGH_STOCK: "Барааны нөөц хүрэлцэхгүй байна.",
   ITEMS_INVALID: "Барааны жагсаалт буруу байна. Ширхэгийг шалгана уу.",
+  // NEKO website (shop schema)
+  ORDER_NOT_FOUND: "Захиалга олдсонгүй.",
+  ORDER_NOT_PAID: "Төлбөр хараахан хийгдээгүй байна.",
+  ORDER_NOT_FULFILLABLE: "Энэ захиалгыг баталгаажуулах боломжгүй.",
+  NO_SPINS_LEFT: "Хүрд эргүүлэх эрх алга байна.",
+  NO_PRIZES_LEFT: "Хүрдний шагналын нөөц дууссан байна.",
   INVALID_STOCK_CHANGE: "Нөөцийн өөрчлөлт буруу байна.",
   EXPENSE_INVALID: "Зардлын мэдээллээ шалгана уу (огноо, дүн, тайлбар).",
   EXPENSE_NOT_FOUND: "Зардал олдсонгүй эсвэл аль хэдийн устсан байна.",

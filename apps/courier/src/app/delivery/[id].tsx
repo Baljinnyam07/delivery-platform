@@ -1,6 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import {
-  PAYMENT_METHODS,
+  MANUAL_PAYMENT_METHODS,
   PAYMENT_METHOD_LABELS,
   availableActions,
   canRecordPayment,
@@ -246,7 +246,7 @@ function DeliveryView({ d }: { d: DeliveryDetail }) {
           <Text style={styles.bigAmount}>{formatMNT(d.amount_due)}</Text>
         </View>
         <View style={{ flexDirection: "row", gap: 10 }} accessibilityRole="radiogroup">
-          {PAYMENT_METHODS.map((m) => (
+          {MANUAL_PAYMENT_METHODS.map((m) => (
             <Pressable
               key={m}
               onPress={() => setMethod(m)}

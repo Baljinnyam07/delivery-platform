@@ -1,6 +1,6 @@
 "use client";
 
-import { PAYMENT_METHODS, PAYMENT_METHOD_LABELS, formatMNT, type PaymentMethod } from "@delivery/shared";
+import { MANUAL_PAYMENT_METHODS, PAYMENT_METHOD_LABELS, formatMNT, type PaymentMethod } from "@delivery/shared";
 import { BanknoteIcon, Loader2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -49,7 +49,7 @@ function RecordForm({ delivery, onClose }: { delivery: { id: string; code: strin
         <div className="space-y-2">
           <Label>Төлбөрийн хэлбэр</Label>
           <div role="radiogroup" className="grid grid-cols-2 gap-2">
-            {PAYMENT_METHODS.map((m) => (
+            {MANUAL_PAYMENT_METHODS.map((m) => (
               <button
                 key={m}
                 type="button"

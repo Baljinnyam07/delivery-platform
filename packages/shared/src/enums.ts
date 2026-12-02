@@ -14,6 +14,11 @@ export type AssignmentEnd = Enums["assignment_end"];
 export const USER_ROLES = Constants.public.Enums.user_role;
 export const DELIVERY_STATUSES = Constants.public.Enums.delivery_status;
 export const PAYMENT_METHODS = Constants.public.Enums.payment_method;
+/**
+ * Methods a courier or admin can record by hand. QPAY is set only by the
+ * NEKO website when QPay confirms an online payment, never picked manually.
+ */
+export const MANUAL_PAYMENT_METHODS = ["CASH", "BANK_TRANSFER"] as const satisfies readonly PaymentMethod[];
 export const PAYMENT_STATUSES = Constants.public.Enums.payment_status;
 export const ASSIGNMENT_STARTS = Constants.public.Enums.assignment_start;
 export const ASSIGNMENT_ENDS = Constants.public.Enums.assignment_end;

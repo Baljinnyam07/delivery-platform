@@ -56,7 +56,7 @@ export default async function ShopOrdersPage({ searchParams }: PageProps<"/shop/
                 <TableCell className="text-xs">
                   {o.district}, {o.khoroo}, {o.address_line}
                   <br />
-                  <a className="text-primary hover:underline" target="_blank" rel="noopener" href={`https://www.google.com/maps?q=${o.latitude},${o.longitude}`}>
+                  <a className="text-primary hover:underline" target="_blank" rel="noopener" href={`https://www.google.com/maps?q=${o.latitude != null ? `${o.latitude},${o.longitude}` : encodeURIComponent(`${o.district} дүүрэг, ${o.khoroo}, ${o.address_line}`)}`}>
                     📍 Газрын зураг
                   </a>
                 </TableCell>
@@ -66,7 +66,7 @@ export default async function ShopOrdersPage({ searchParams }: PageProps<"/shop/
                   <span className="text-xs text-muted-foreground">−{money(o.discount_amount)}</span>
                 </TableCell>
                 <TableCell className="text-xs">
-                  {o.payment_method === "QPAY" ? "QPay" : "Бэлэн"} · {o.payment_state === "PAID" ? "төлсөн" : "төлөөгүй"}
+                  {{ QPAY: "QPay", BANK_TRANSFER: "Дансаар", COD: "Бэлэн" }[o.payment_method]} · {o.payment_state === "PAID" ? "төлсөн" : "төлөөгүй"}
                 </TableCell>
                 <TableCell className="text-xs">{STATE[o.state]}{o.delivery_status ? ` · ${o.delivery_status}` : ""}</TableCell>
               </TableRow>

@@ -10,11 +10,11 @@ insert into public.products (id, factory_id, name, unit_price, stock) values
   ('a0000000-0000-0000-0000-000000000001', 'f0000000-0000-0000-0000-00000000000a', 'Элс', 29000, 10),
   ('a0000000-0000-0000-0000-000000000002', 'f0000000-0000-0000-0000-00000000000a', 'Бэлэг', 0, 5);
 
--- COD order: 2 × 29,000 with 10% site discount (2 × 2,900)
-insert into shop.orders (id, contact_name, contact_phone, items, gift_product_id, subtotal, discount_amount, payment_method, latitude, longitude, district, khoroo, address_line)
+-- COD order without a map pin: 2 × 29,000 with 10% site discount (2 × 2,900)
+insert into shop.orders (id, contact_name, contact_phone, items, gift_product_id, subtotal, discount_amount, payment_method, district, khoroo, address_line)
 values ('b0000000-0000-0000-0000-000000000001', 'Тест', '99112233',
         '[{"product_id":"a0000000-0000-0000-0000-000000000001","name":"Элс","unit_price":29000,"site_unit_price":26100,"quantity":2}]',
-        'a0000000-0000-0000-0000-000000000002', 58000, 5800, 'COD', 47.91, 106.92, 'СБД', '1-р хороо', '1-р байр');
+        'a0000000-0000-0000-0000-000000000002', 58000, 5800, 'COD', 'СБД', '1-р хороо', '1-р байр');
 
 select lives_ok($$ select shop.fulfil_order('b0000000-0000-0000-0000-000000000001') $$, 'fulfil_order creates the delivery');
 

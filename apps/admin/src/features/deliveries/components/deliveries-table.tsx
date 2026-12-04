@@ -130,6 +130,11 @@ export function DeliveriesTable({ rows, couriers }: { rows: DeliveryListRow[]; c
                   ) : (
                     <span className="text-xs text-muted-foreground">Төлбөргүй</span>
                   )}
+                  {row.requires_prepayment && row.payment_status === "UNPAID" && row.status === "UNASSIGNED" ? (
+                    <div className="mt-1 text-[11px] text-neon-yellow" title="Төлбөрийг бүртгэтэл курьерт харагдахгүй">
+                      Дансаа шалгах
+                    </div>
+                  ) : null}
                 </TableCell>
                 <TableCell
                   className={cn(

@@ -99,6 +99,12 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
         }
       />
 
+      {d.requires_prepayment && d.payment_status === "UNPAID" && d.status === "UNASSIGNED" ? (
+        <p role="status" className="mb-6 rounded-xl border border-neon-yellow/40 bg-neon-yellow/10 px-5 py-3.5 text-sm">
+          <b>Дансаар төлөх вэб захиалга — курьерт харагдахгүй байна.</b> Мөнгө дансанд орсныг шалгаад «Төлбөр бүртгэх» дарвал курьеруудад гарна.
+        </p>
+      ) : null}
+
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <Card title="Хүргэлтийн мэдээлэл">

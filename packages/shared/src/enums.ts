@@ -30,6 +30,7 @@ export const NOTIFICATION_TYPES = [
   "DELIVERY_REMOVED",
   "DELIVERY_CANCELLED",
   "DELIVERY_AVAILABLE",
+  "TRANSFER_PENDING",
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 

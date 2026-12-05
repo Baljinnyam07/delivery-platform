@@ -13,6 +13,7 @@ import { Card, Kpi, KpiStrip } from "@/components/layout/card";
 import { PageHeader } from "@/components/layout/page-header";
 import { CourierActions, CourierStatusBadge } from "@/features/couriers/courier-dialogs";
 import { getCourierDetail } from "@/features/couriers/queries";
+import { CourierRole } from "@/features/couriers/courier-role";
 import { DeliveryStatusBadge, PaymentStatusBadge } from "@/features/deliveries/components/status-badge";
 import { DateRangePicker } from "@/features/stats/date-range-picker";
 import { getCourierStats, parseDateRange } from "@/features/stats/queries";
@@ -42,6 +43,9 @@ export default async function CourierDetailPage({ params, searchParams }: PagePr
           <span className="flex flex-wrap items-center gap-3">
             {profile.full_name}
             <CourierStatusBadge active={profile.is_active} />
+            {profile.can_confirm_transfers ? (
+              <span className="inline-flex h-6 items-center rounded-full bg-primary/10 px-2.5 text-xs font-medium text-primary">Админ курьер</span>
+            ) : null}
           </span>
         }
         description={[detail.email, formatPhone(profile.phone)].filter(Boolean).join(" · ")}
@@ -49,6 +53,8 @@ export default async function CourierDetailPage({ params, searchParams }: PagePr
       />
 
       <div className="space-y-6">
+        <CourierRole courierId={profile.id} adminCourier={profile.can_confirm_transfers} />
+
         <DateRangePicker from={range.from} to={range.to} />
 
         <KpiStrip>

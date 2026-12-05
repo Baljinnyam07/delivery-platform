@@ -22,13 +22,13 @@ export type WebOrderRow = {
   subtotal: number;
   discount_amount: number;
   total: number;
-  payment_method: "COD" | "QPAY";
+  payment_method: "QPAY" | "BANK_TRANSFER" | "COD";
   payment_state: "UNPAID" | "PAID" | "REFUNDED";
   district: string;
   khoroo: string;
   address_line: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   created_at: string;
 };
 

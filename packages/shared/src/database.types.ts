@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "deliveries": {
                   Row: {
-                    "address": string,"address_note": string | null,"amount_due": number,"assigned_at": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"code": string,"courier_id": string | null,"created_at": string,"created_by": string | null,"customer_name": string,"customer_phone": string,"delivered_at": string | null,"delivery_fee": number,"discount_amount": number,"id": string,"latitude": number | null,"longitude": number | null,"notes": string | null,"package_description": string | null,"payment_method": Database["public"]['Enums']["payment_method"] | null,"payment_status": Database["public"]['Enums']["payment_status"],"scheduled_date": string | null,"started_at": string | null,"status": Database["public"]['Enums']["delivery_status"],"updated_at": string
+                    "address": string,"address_note": string | null,"amount_due": number,"assigned_at": string | null,"cancel_reason": string | null,"cancelled_at": string | null,"code": string,"courier_id": string | null,"created_at": string,"created_by": string | null,"customer_name": string,"customer_phone": string,"delivered_at": string | null,"delivery_fee": number,"discount_amount": number,"id": string,"latitude": number | null,"longitude": number | null,"notes": string | null,"package_description": string | null,"payment_method": Database["public"]['Enums']["payment_method"] | null,"payment_status": Database["public"]['Enums']["payment_status"],"requires_prepayment": boolean,"scheduled_date": string | null,"started_at": string | null,"status": Database["public"]['Enums']["delivery_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address": string,"address_note"?: string | null,"amount_due"?: number,"assigned_at"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"code"?: string,"courier_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_name": string,"customer_phone": string,"delivered_at"?: string | null,"delivery_fee"?: number,"discount_amount"?: number,"id"?: string,"latitude"?: number | null,"longitude"?: number | null,"notes"?: string | null,"package_description"?: string | null,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"scheduled_date"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["delivery_status"],"updated_at"?: string
+                    "address": string,"address_note"?: string | null,"amount_due"?: number,"assigned_at"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"code"?: string,"courier_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_name": string,"customer_phone": string,"delivered_at"?: string | null,"delivery_fee"?: number,"discount_amount"?: number,"id"?: string,"latitude"?: number | null,"longitude"?: number | null,"notes"?: string | null,"package_description"?: string | null,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"requires_prepayment"?: boolean,"scheduled_date"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["delivery_status"],"updated_at"?: string
                   }
                   Update: {
-                    "address"?: string,"address_note"?: string | null,"amount_due"?: number,"assigned_at"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"code"?: string,"courier_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_name"?: string,"customer_phone"?: string,"delivered_at"?: string | null,"delivery_fee"?: number,"discount_amount"?: number,"id"?: string,"latitude"?: number | null,"longitude"?: number | null,"notes"?: string | null,"package_description"?: string | null,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"scheduled_date"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["delivery_status"],"updated_at"?: string
+                    "address"?: string,"address_note"?: string | null,"amount_due"?: number,"assigned_at"?: string | null,"cancel_reason"?: string | null,"cancelled_at"?: string | null,"code"?: string,"courier_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_name"?: string,"customer_phone"?: string,"delivered_at"?: string | null,"delivery_fee"?: number,"discount_amount"?: number,"id"?: string,"latitude"?: number | null,"longitude"?: number | null,"notes"?: string | null,"package_description"?: string | null,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"payment_status"?: Database["public"]['Enums']["payment_status"],"requires_prepayment"?: boolean,"scheduled_date"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["delivery_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -303,14 +303,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
+                    "can_confirm_transfers": boolean,"created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -380,6 +380,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -415,6 +416,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -450,6 +452,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -485,6 +488,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -493,6 +497,26 @@ isOneToOne: false
                           SetofOptions: {
         from: "*"
         to: "deliveries"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"confirm_transfer":
+{ Args: { "p_delivery_id": string }; Returns: {
+              "amount": number,
+"delivery_id": string,
+"id": string,
+"method": Database["public"]['Enums']["payment_method"],
+"note": string | null,
+"receipt_path": string | null,
+"recorded_at": string,
+"recorded_by": string | null,
+"void_reason": string | null,
+"voided_at": string | null,
+"voided_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "payment_records"
         isOneToOne: true
         isSetofReturn: false
       } },
@@ -536,6 +560,11 @@ isOneToOne: false
               "factory_id": string,"factory_name": string,"id": string,"name": string,"stock": number,"unit": string,"unit_price": number
             }[]
                            },
+"list_pending_transfers":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "address": string,"amount_due": number,"code": string,"created_at": string,"customer_name": string,"customer_phone": string,"id": string,"package_description": string
+            }[]
+                           },
 "reassign_delivery":
 { Args: { "p_courier_id": string,"p_delivery_id": string,"p_reason": string }; Returns: {
               "address": string,
@@ -560,6 +589,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -615,6 +645,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -628,7 +659,26 @@ isOneToOne: false
       } },
 "set_courier_active":
 { Args: { "p_active": boolean,"p_courier_id": string }; Returns: {
-              "created_at": string,
+              "can_confirm_transfers": boolean,
+"created_at": string,
+"expo_push_token": string | null,
+"full_name": string,
+"id": string,
+"is_active": boolean,
+"phone": string | null,
+"role": Database["public"]['Enums']["user_role"],
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "profiles"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"set_courier_confirms_transfers":
+{ Args: { "p_courier_id": string,"p_on": boolean }; Returns: {
+              "can_confirm_transfers": boolean,
+"created_at": string,
 "expo_push_token": string | null,
 "full_name": string,
 "id": string,
@@ -667,6 +717,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -702,6 +753,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -737,6 +789,7 @@ isOneToOne: false
 "package_description": string | null,
 "payment_method": Database["public"]['Enums']["payment_method"] | null,
 "payment_status": Database["public"]['Enums']["payment_status"],
+"requires_prepayment": boolean,
 "scheduled_date": string | null,
 "started_at": string | null,
 "status": Database["public"]['Enums']["delivery_status"],
@@ -894,14 +947,14 @@ isOneToOne: false
                   ]
                 },"orders": {
                   Row: {
-                    "address_line": string,"address_note": string | null,"contact_email": string | null,"contact_name": string,"contact_phone": string,"created_at": string,"customer_id": string | null,"customer_note": string | null,"delivery_fee": number,"delivery_id": string | null,"discount_amount": number,"discount_rate": number,"district": string,"formatted_address": string | null,"gift_product_id": string | null,"id": string,"items": NonNullable<Json>,"khoroo": string,"latitude": number,"longitude": number,"paid_at": string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state": Database["shop"]['Enums']["pay_state"],"place_id": string | null,"public_token": string,"qpay_invoice_id": string | null,"state": Database["shop"]['Enums']["order_state"],"subtotal": number,"total": number | null,"updated_at": string
+                    "address_line": string,"address_note": string | null,"contact_email": string | null,"contact_name": string,"contact_phone": string,"created_at": string,"customer_id": string | null,"customer_note": string | null,"delivery_fee": number,"delivery_id": string | null,"discount_amount": number,"discount_rate": number,"district": string,"formatted_address": string | null,"gift_product_id": string | null,"id": string,"items": NonNullable<Json>,"khoroo": string,"latitude": number | null,"longitude": number | null,"paid_at": string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state": Database["shop"]['Enums']["pay_state"],"place_id": string | null,"public_token": string,"qpay_invoice_id": string | null,"state": Database["shop"]['Enums']["order_state"],"subtotal": number,"total": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "address_line": string,"address_note"?: string | null,"contact_email"?: string | null,"contact_name": string,"contact_phone": string,"created_at"?: string,"customer_id"?: string | null,"customer_note"?: string | null,"delivery_fee"?: number,"delivery_id"?: string | null,"discount_amount"?: number,"discount_rate"?: number,"district": string,"formatted_address"?: string | null,"gift_product_id"?: string | null,"id"?: string,"items": NonNullable<Json>,"khoroo": string,"latitude": number,"longitude": number,"paid_at"?: string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state"?: Database["shop"]['Enums']["pay_state"],"place_id"?: string | null,"public_token"?: string,"qpay_invoice_id"?: string | null,"state"?: Database["shop"]['Enums']["order_state"],"subtotal": number,"total"?: never,"updated_at"?: string
+                    "address_line": string,"address_note"?: string | null,"contact_email"?: string | null,"contact_name": string,"contact_phone": string,"created_at"?: string,"customer_id"?: string | null,"customer_note"?: string | null,"delivery_fee"?: number,"delivery_id"?: string | null,"discount_amount"?: number,"discount_rate"?: number,"district": string,"formatted_address"?: string | null,"gift_product_id"?: string | null,"id"?: string,"items": NonNullable<Json>,"khoroo": string,"latitude"?: number | null,"longitude"?: number | null,"paid_at"?: string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state"?: Database["shop"]['Enums']["pay_state"],"place_id"?: string | null,"public_token"?: string,"qpay_invoice_id"?: string | null,"state"?: Database["shop"]['Enums']["order_state"],"subtotal": number,"total"?: never,"updated_at"?: string
                   }
                   Update: {
-                    "address_line"?: string,"address_note"?: string | null,"contact_email"?: string | null,"contact_name"?: string,"contact_phone"?: string,"created_at"?: string,"customer_id"?: string | null,"customer_note"?: string | null,"delivery_fee"?: number,"delivery_id"?: string | null,"discount_amount"?: number,"discount_rate"?: number,"district"?: string,"formatted_address"?: string | null,"gift_product_id"?: string | null,"id"?: string,"items"?: NonNullable<Json>,"khoroo"?: string,"latitude"?: number,"longitude"?: number,"paid_at"?: string | null,"payment_method"?: Database["shop"]['Enums']["pay_method"],"payment_state"?: Database["shop"]['Enums']["pay_state"],"place_id"?: string | null,"public_token"?: string,"qpay_invoice_id"?: string | null,"state"?: Database["shop"]['Enums']["order_state"],"subtotal"?: number,"total"?: never,"updated_at"?: string
+                    "address_line"?: string,"address_note"?: string | null,"contact_email"?: string | null,"contact_name"?: string,"contact_phone"?: string,"created_at"?: string,"customer_id"?: string | null,"customer_note"?: string | null,"delivery_fee"?: number,"delivery_id"?: string | null,"discount_amount"?: number,"discount_rate"?: number,"district"?: string,"formatted_address"?: string | null,"gift_product_id"?: string | null,"id"?: string,"items"?: NonNullable<Json>,"khoroo"?: string,"latitude"?: number | null,"longitude"?: number | null,"paid_at"?: string | null,"payment_method"?: Database["shop"]['Enums']["pay_method"],"payment_state"?: Database["shop"]['Enums']["pay_state"],"place_id"?: string | null,"public_token"?: string,"qpay_invoice_id"?: string | null,"state"?: Database["shop"]['Enums']["order_state"],"subtotal"?: number,"total"?: never,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1045,7 +1098,7 @@ isOneToOne: false
                   ]
                 },"v_orders": {
                   Row: {
-                    "address_line": string,"address_note": string | null,"amount_due": number | null,"assigned_at": string | null,"cancelled_at": string | null,"contact_email": string | null,"contact_name": string,"contact_phone": string,"created_at": string,"customer_id": string | null,"customer_note": string | null,"delivered_at": string | null,"delivery_code": string | null,"delivery_fee": number,"delivery_id": string | null,"delivery_payment_status": Database["public"]['Enums']["payment_status"] | null,"delivery_status": Database["public"]['Enums']["delivery_status"] | null,"discount_amount": number,"discount_rate": number,"district": string,"formatted_address": string | null,"gift_product_id": string | null,"id": string,"items": NonNullable<Json>,"khoroo": string,"latitude": number,"longitude": number,"paid_at": string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state": Database["shop"]['Enums']["pay_state"],"place_id": string | null,"public_token": string,"qpay_invoice_id": string | null,"started_at": string | null,"state": Database["shop"]['Enums']["order_state"],"subtotal": number,"total": number | null,"updated_at": string
+                    "address_line": string,"address_note": string | null,"amount_due": number | null,"assigned_at": string | null,"cancelled_at": string | null,"contact_email": string | null,"contact_name": string,"contact_phone": string,"created_at": string,"customer_id": string | null,"customer_note": string | null,"delivered_at": string | null,"delivery_code": string | null,"delivery_fee": number,"delivery_id": string | null,"delivery_payment_status": Database["public"]['Enums']["payment_status"] | null,"delivery_status": Database["public"]['Enums']["delivery_status"] | null,"discount_amount": number,"discount_rate": number,"district": string,"formatted_address": string | null,"gift_product_id": string | null,"id": string,"items": NonNullable<Json>,"khoroo": string,"latitude": number | null,"longitude": number | null,"paid_at": string | null,"payment_method": Database["shop"]['Enums']["pay_method"],"payment_state": Database["shop"]['Enums']["pay_state"],"place_id": string | null,"public_token": string,"qpay_invoice_id": string | null,"started_at": string | null,"state": Database["shop"]['Enums']["order_state"],"subtotal": number,"total": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Relationships: [
@@ -1086,7 +1139,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "campaign_channel": "SMS"|"EMAIL","campaign_status": "DRAFT"|"QUEUED"|"SENDING"|"SENT"|"FAILED","order_state": "PENDING_PAYMENT"|"PLACED"|"CANCELLED"|"EXPIRED","otp_channel": "SMS"|"EMAIL","pay_method": "COD"|"QPAY","pay_state": "UNPAID"|"PAID"|"REFUNDED"
+            "campaign_channel": "SMS"|"EMAIL","campaign_status": "DRAFT"|"QUEUED"|"SENDING"|"SENT"|"FAILED","order_state": "PENDING_PAYMENT"|"PLACED"|"CANCELLED"|"EXPIRED","otp_channel": "SMS"|"EMAIL","pay_method": "COD"|"QPAY"|"BANK_TRANSFER","pay_state": "UNPAID"|"PAID"|"REFUNDED"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1210,7 +1263,7 @@ export const Constants = {
           }
         },"shop": {
           Enums: {
-            "campaign_channel": ["SMS", "EMAIL"],"campaign_status": ["DRAFT", "QUEUED", "SENDING", "SENT", "FAILED"],"order_state": ["PENDING_PAYMENT", "PLACED", "CANCELLED", "EXPIRED"],"otp_channel": ["SMS", "EMAIL"],"pay_method": ["COD", "QPAY"],"pay_state": ["UNPAID", "PAID", "REFUNDED"]
+            "campaign_channel": ["SMS", "EMAIL"],"campaign_status": ["DRAFT", "QUEUED", "SENDING", "SENT", "FAILED"],"order_state": ["PENDING_PAYMENT", "PLACED", "CANCELLED", "EXPIRED"],"otp_channel": ["SMS", "EMAIL"],"pay_method": ["COD", "QPAY", "BANK_TRANSFER"],"pay_state": ["UNPAID", "PAID", "REFUNDED"]
           }
         }
 } as const

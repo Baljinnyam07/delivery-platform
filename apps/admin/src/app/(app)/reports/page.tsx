@@ -154,7 +154,10 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
                   {expenses.rows.map((e) => (
                     <TableRow key={e.id}>
                       <TableCell className="tabular pl-5">{formatDate(e.spent_on)}</TableCell>
-                      <TableCell className="max-w-[280px] truncate font-medium">{e.description}</TableCell>
+                      <TableCell className="max-w-[280px]">
+                        <div className="truncate font-medium">{e.description}</div>
+                        {e.creator ? <div className="truncate text-[11px] text-muted-foreground">{e.creator.full_name}</div> : null}
+                      </TableCell>
                       <TableCell className="text-muted-foreground">
                         {e.factory?.name ?? `Хуваасан (${e.allocations.length})`}
                       </TableCell>

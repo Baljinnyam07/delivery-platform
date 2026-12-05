@@ -75,6 +75,11 @@ export default function TabsLayout() {
         name="profile"
         options={{ title: "Профайл", tabBarIcon: tabIcon("user") }}
       />
+      {/* Admin couriers only: website bank transfers to check. */}
+      <Tabs.Screen
+        name="transfers"
+        options={{ title: "Данс", tabBarIcon: tabIcon("credit-card"), href: courier.adminCourier ? undefined : null }}
+      />
     </Tabs>
   );
 }

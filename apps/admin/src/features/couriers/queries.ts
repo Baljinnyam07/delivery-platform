@@ -11,7 +11,7 @@ export async function getCourierDetail(id: string, range: DateRange) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, full_name, phone, is_active, role, created_at")
+    .select("id, full_name, phone, is_active, role, can_confirm_transfers, created_at")
     .eq("id", id)
     .maybeSingle();
   if (!profile || profile.role !== "COURIER") return null;

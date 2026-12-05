@@ -97,6 +97,12 @@ export function DeliveriesTable({ rows, couriers }: { rows: DeliveryListRow[]; c
                     >
                       Курьер үүсгэсэн
                     </div>
+                  ) : row.creator ? (
+                    <div className="mt-0.5 max-w-28 truncate text-[11px] font-normal text-muted-foreground" title={`${row.creator.full_name} үүсгэсэн`}>
+                      {row.creator.full_name}
+                    </div>
+                  ) : row.notes?.startsWith("Вэб захиалга") ? (
+                    <div className="mt-0.5 text-[11px] font-normal text-muted-foreground">Вэб сайт</div>
                   ) : null}
                 </TableCell>
                 <TableCell>
@@ -130,6 +136,11 @@ export function DeliveriesTable({ rows, couriers }: { rows: DeliveryListRow[]; c
                   ) : (
                     <span className="text-xs text-muted-foreground">Төлбөргүй</span>
                   )}
+                  {row.requires_prepayment && row.payment_status === "UNPAID" && row.status === "UNASSIGNED" ? (
+                    <div className="mt-1 text-[11px] text-neon-yellow" title="Төлбөрийг бүртгэтэл курьерт харагдахгүй">
+                      Дансаа шалгах
+                    </div>
+                  ) : null}
                 </TableCell>
                 <TableCell
                   className={cn(

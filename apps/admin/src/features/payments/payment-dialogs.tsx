@@ -20,8 +20,10 @@ import { recordPayment, voidPayment } from "./actions";
 
 // ---------------- Record ----------------
 
-function RecordForm({ delivery, onClose }: { delivery: { id: string; code: string; amount_due: number }; onClose: () => void }) {
-  const [method, setMethod] = useState<PaymentMethod>("CASH");
+type PayableDelivery = { id: string; code: string; amount_due: number; requires_prepayment: boolean };
+
+function RecordForm({ delivery, onClose }: { delivery: PayableDelivery; onClose: () => void }) {
+  const [method, setMethod] = useState<PaymentMethod>(delivery.requires_prepayment ? "BANK_TRANSFER" : "CASH");
   const [note, setNote] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -84,7 +86,7 @@ function RecordForm({ delivery, onClose }: { delivery: { id: string; code: strin
   );
 }
 
-export function RecordPaymentButton({ delivery }: { delivery: { id: string; code: string; amount_due: number } }) {
+export function RecordPaymentButton({ delivery }: { delivery: PayableDelivery }) {
   const [open, setOpen] = useState(false);
   return (
     <>

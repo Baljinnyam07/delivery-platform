@@ -35,7 +35,9 @@ describe("errors ↔ migrations", () => {
 
 describe("notification types ↔ migrations", () => {
   it("matches the CHECK constraint", () => {
-    const block = sql.match(/type\s+text not null check \(type in \(([\s\S]*?)\)\)/)?.[1] ?? "";
+    // The latest definition wins: later migrations replace the constraint.
+    const blocks = [...sql.matchAll(/(?:type\s+text not null|notifications_type_check\s+check) \(type in \(([\s\S]*?)\)\)/g)];
+    const block = blocks.at(-1)?.[1] ?? "";
     const dbTypes = [...block.matchAll(/'([A-Z_]+)'/g)].map((m) => m[1]);
     expect(dbTypes.sort()).toEqual([...NOTIFICATION_TYPES].sort());
   });

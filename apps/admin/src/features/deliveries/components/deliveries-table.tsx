@@ -92,10 +92,10 @@ export function DeliveriesTable({ rows, couriers }: { rows: DeliveryListRow[]; c
                   </Link>
                   {row.creator?.role === "COURIER" ? (
                     <div
-                      className="mt-0.5 w-fit rounded bg-neon-violet/12 px-1.5 text-[11px] font-normal text-neon-violet"
-                      title={`${row.creator.full_name} өөрөө үүсгэсэн`}
+                      className="mt-0.5 w-fit max-w-36 truncate rounded bg-neon-violet/12 px-1.5 text-[11px] font-normal text-neon-violet"
+                      title={`Курьер ${row.creator.full_name} өөрөө үүсгэсэн`}
                     >
-                      Курьер үүсгэсэн
+                      Курьер · {row.creator.full_name}
                     </div>
                   ) : row.creator ? (
                     <div className="mt-0.5 max-w-28 truncate text-[11px] font-normal text-muted-foreground" title={`${row.creator.full_name} үүсгэсэн`}>

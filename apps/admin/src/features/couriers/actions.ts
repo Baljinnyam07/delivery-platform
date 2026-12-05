@@ -98,6 +98,25 @@ export async function setCourierActive(input: unknown): Promise<ActionResult> {
   return { ok: true };
 }
 
+const courierRoleSchema = z.object({ courierId: idSchema, adminCourier: z.boolean() });
+
+/** "Админ курьер" also checks website bank transfers in the courier app ("Данс" tab). */
+export async function setCourierRole(input: unknown): Promise<ActionResult> {
+  await getCurrentAdmin();
+  const parsed = courierRoleSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Мэдээллээ шалгана уу." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_courier_confirms_transfers", {
+    p_courier_id: parsed.data.courierId,
+    p_on: parsed.data.adminCourier,
+  });
+  if (error) return { ok: false, error: getErrorMessage(error) };
+
+  done();
+  return { ok: true };
+}
+
 const resetPasswordSchema = z.object({
   courierId: idSchema,
   password: courierCreateSchema.shape.password,

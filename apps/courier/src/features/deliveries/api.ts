@@ -31,6 +31,22 @@ export async function fetchAvailable() {
 
 export type AvailableItem = Awaited<ReturnType<typeof fetchAvailable>>[number];
 
+/** Admin couriers: website bank-transfer orders still waiting for their money. */
+export async function fetchPendingTransfers() {
+  const { data, error } = await supabase.rpc("list_pending_transfers");
+  if (error) fail(error);
+  return data ?? [];
+}
+
+export type PendingTransfer = Awaited<ReturnType<typeof fetchPendingTransfers>>[number];
+
+/** The money arrived: the order is paid and reaches the couriers. */
+export async function confirmTransfer(deliveryId: string) {
+  const { error } = await supabase.rpc("confirm_transfer", { p_delivery_id: deliveryId });
+  if (error) fail(error);
+  emitDeliveriesChanged();
+}
+
 export async function fetchHistory() {
   const { data, error } = await supabase
     .from("deliveries")

@@ -12,6 +12,8 @@ function openFromNotification(data: PushData) {
     router.push({ pathname: "/delivery/[id]", params: { id: data.deliveryId } });
   } else if (data.type === "DELIVERY_AVAILABLE") {
     router.push("/available");
+  } else if (data.type === "TRANSFER_PENDING") {
+    router.push("/transfers");
   } else {
     // Removed / cancelled: the delivery is no longer visible — show the list.
     router.push("/");

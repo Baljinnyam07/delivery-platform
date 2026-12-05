@@ -9,7 +9,7 @@ export async function listExpenses(range: DateRange) {
   const { data, error } = await supabase
     .from("expenses")
     .select(
-      "id, spent_on, amount, description, factory_id, created_at, factory:factories!expenses_factory_id_fkey(name), allocations:expense_allocations(factory_id, amount)",
+      "id, spent_on, amount, description, factory_id, created_at, factory:factories!expenses_factory_id_fkey(name), creator:profiles!expenses_created_by_fkey(full_name), allocations:expense_allocations(factory_id, amount)",
     )
     .is("voided_at", null)
     .gte("spent_on", range.from)

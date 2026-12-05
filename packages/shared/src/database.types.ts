@@ -303,14 +303,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
+                    "can_confirm_transfers": boolean,"created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -500,6 +500,26 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"confirm_transfer":
+{ Args: { "p_delivery_id": string }; Returns: {
+              "amount": number,
+"delivery_id": string,
+"id": string,
+"method": Database["public"]['Enums']["payment_method"],
+"note": string | null,
+"receipt_path": string | null,
+"recorded_at": string,
+"recorded_by": string | null,
+"void_reason": string | null,
+"voided_at": string | null,
+"voided_by": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "payment_records"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "create_courier_order":
 { Args: { "p_amount"?: number,"p_delivery": Json,"p_items"?: Json }; Returns: string
                            },
@@ -538,6 +558,11 @@ isOneToOne: false
 "list_order_products":
 { Args: Record<PropertyKey, never>; Returns: {
               "factory_id": string,"factory_name": string,"id": string,"name": string,"stock": number,"unit": string,"unit_price": number
+            }[]
+                           },
+"list_pending_transfers":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "address": string,"amount_due": number,"code": string,"created_at": string,"customer_name": string,"customer_phone": string,"id": string,"package_description": string
             }[]
                            },
 "reassign_delivery":
@@ -634,7 +659,26 @@ isOneToOne: false
       } },
 "set_courier_active":
 { Args: { "p_active": boolean,"p_courier_id": string }; Returns: {
-              "created_at": string,
+              "can_confirm_transfers": boolean,
+"created_at": string,
+"expo_push_token": string | null,
+"full_name": string,
+"id": string,
+"is_active": boolean,
+"phone": string | null,
+"role": Database["public"]['Enums']["user_role"],
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "profiles"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"set_courier_confirms_transfers":
+{ Args: { "p_courier_id": string,"p_on": boolean }; Returns: {
+              "can_confirm_transfers": boolean,
+"created_at": string,
 "expo_push_token": string | null,
 "full_name": string,
 "id": string,

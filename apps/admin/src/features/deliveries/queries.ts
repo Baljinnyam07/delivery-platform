@@ -183,3 +183,24 @@ export async function getDeliveryDetail(id: string) {
 }
 
 export type DeliveryDetail = NonNullable<Awaited<ReturnType<typeof getDeliveryDetail>>>;
+
+/**
+ * Earlier orders of the same customer, newest first. Customers have no account
+ * here, so they are recognised by phone number (last 8 digits, however typed).
+ */
+export async function getPreviousOrders(delivery: { id: string; customer_phone: string; created_at: string }) {
+  const last8 = (phone: string) => phone.replace(/\D/g, "").slice(-8);
+  const key = last8(delivery.customer_phone);
+  if (key.length < 8) return [];
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("deliveries")
+    .select("id, code, customer_phone, package_description, amount_due, status, created_at")
+    .ilike("customer_phone", `%${key.slice(0, 4)}%${key.slice(4)}%`)
+    .lt("created_at", delivery.created_at)
+    .neq("id", delivery.id)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data.filter((o) => last8(o.customer_phone) === key);
+}

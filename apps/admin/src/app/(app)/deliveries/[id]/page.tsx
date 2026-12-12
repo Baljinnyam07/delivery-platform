@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { DeliveryDetailActions } from "@/features/deliveries/components/delivery-detail-actions";
 import { DeliveryStatusBadge, PaymentStatusBadge } from "@/features/deliveries/components/status-badge";
-import { getDeliveryDetail, listCouriers } from "@/features/deliveries/queries";
+import { getDeliveryDetail, getPreviousOrders, listCouriers } from "@/features/deliveries/queries";
 import { listPickerProducts } from "@/features/products/queries";
 import { RecordPaymentButton, VoidPaymentButton } from "@/features/payments/payment-dialogs";
 import { buildTimeline, TONE_COLOR } from "@/features/deliveries/timeline";
@@ -55,6 +55,9 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
   if (!detail) notFound();
 
   const { delivery: d, payments, items } = detail;
+  const previous = await getPreviousOrders(d);
+  const orders = previous.filter((o) => o.status !== "CANCELLED");
+  const cancelledCount = previous.length - orders.length;
   const itemsTotal = items.reduce((s, i) => s + Number(i.line_total ?? 0), 0);
   const timeline = buildTimeline(detail);
   const activePayment = payments.find((p) => !p.voided_at);
@@ -100,7 +103,7 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
       />
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card title="Хүргэлтийн мэдээлэл">
             <dl className="divide-y">
               <Row label="Харилцагч">{d.customer_name}</Row>
@@ -218,7 +221,7 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card title="Курьер">
             {d.courier ? (
               <div className="flex items-center gap-3">
@@ -234,6 +237,53 @@ export default async function DeliveryDetailPage({ params }: PageProps<"/deliver
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">Курьер хуваарилагдаагүй байна.</p>
+            )}
+          </Card>
+
+          <Card title="Өмнөх захиалгууд">
+            {previous.length === 0 ? (
+              <p className="text-sm text-muted-foreground">Энэ дугаараас өмнө нь захиалга ирээгүй.</p>
+            ) : (
+              <>
+                <p className="text-sm">
+                  Өмнө нь <b className="tabular">{orders.length}</b> захиалга
+                  {orders.length ? (
+                    <span className="text-muted-foreground">
+                      {" "}
+                      · нийт {formatMNT(orders.reduce((sum, o) => sum + Number(o.amount_due), 0))}
+                    </span>
+                  ) : null}
+                  {cancelledCount ? <span className="text-muted-foreground"> · цуцалсан {cancelledCount}</span> : null}
+                </p>
+                <ul className="mt-3 divide-y border-t">
+                  {previous.slice(0, 5).map((o) => (
+                    <li key={o.id} className="py-2.5 text-sm last:pb-0">
+                      <div className="flex items-center justify-between gap-3">
+                        <Link href={`/deliveries/${o.id}`} className="tabular font-medium hover:text-link hover:underline">
+                          {o.code}
+                        </Link>
+                        <DeliveryStatusBadge status={o.status} />
+                      </div>
+                      <p className="tabular mt-0.5 text-xs text-muted-foreground">
+                        {formatDateTime(o.created_at)} · {formatMNT(o.amount_due)}
+                      </p>
+                      {o.package_description ? (
+                        <p className="truncate text-xs text-muted-foreground" title={o.package_description}>
+                          {o.package_description}
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+                {previous.length > 5 ? (
+                  <Link
+                    href={`/deliveries?q=${d.customer_phone.replace(/\D/g, "").slice(-8)}`}
+                    className="mt-3 inline-block text-xs text-link hover:underline"
+                  >
+                    Бүгдийг харах
+                  </Link>
+                ) : null}
+              </>
             )}
           </Card>
 

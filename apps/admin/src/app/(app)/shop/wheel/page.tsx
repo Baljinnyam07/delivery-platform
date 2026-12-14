@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Урамшууллын хүрд" };
 
 /**
  * Lucky wheel (NEKO website): status and dates ("Тун удахгүй" / Идэвхтэй /
- * Дууссан) and each prize's stock, weight and on/off. Which purchase a prize
+ * Дууссан) and each prize's stock, weight and on/off. How many bags of litter a prize
  * can come up on (spin_levels) is set in the database.
  */
 export default async function ShopWheelPage() {

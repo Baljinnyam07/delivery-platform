@@ -40,11 +40,10 @@ function toLocal(iso: string | null | undefined) {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
-/** Which purchases a prize can come up on, in words. */
-function levelsText(levels: number[], rewardType: string) {
-  if (rewardType === "NOTE" || (levels.length === 1 && levels[0] === 1)) return "1, 3, 5… (сондгой)";
+/** How many bags of litter in the order this prize can come up for (4 = 4 or more), in words. */
+function levelsText(levels: number[]) {
   if (!levels.length) return "Гарахгүй";
-  return levels.map((l) => (l === 6 ? "6+" : String(l))).join(", ");
+  return [...levels].sort((a, b) => a - b).map((l) => (l >= 4 ? "4+" : String(l))).join(", ") + " элс";
 }
 
 export function WheelSettingsForm({ status, startAt, endAt }: { status: Status; startAt: string; endAt: string | null }) {
@@ -125,7 +124,7 @@ function PrizeRow({ prize }: { prize: WheelPrizeRow }) {
         <span className="mr-2 inline-block size-3 rounded-full align-middle" style={{ background: prize.color }} />
         {prize.label}
       </TableCell>
-      <TableCell className="text-xs text-muted-foreground">{levelsText(prize.spin_levels, prize.reward_type)}</TableCell>
+      <TableCell className="text-xs text-muted-foreground">{levelsText(prize.spin_levels)}</TableCell>
       <TableCell className="w-28">
         {unlimited ? (
           <span className="text-muted-foreground">∞</span>
@@ -155,13 +154,13 @@ export function WheelPrizesTable({ prizes }: { prizes: WheelPrizeRow[] }) {
   return (
     <Card
       title="Шагналууд"
-      description="Үлдэгдэл: хожигдох бүрт 1 хасагдана, 0 бол гарахгүй. Магадлал = жин × үлдэгдэл, тухайн худалдан авалтад гарах шагналуудын дунд. Өмнө хожсон шагнал аль болох давтагдахгүй."
+      description="Үлдэгдэл: хожигдох бүрт 1 хасагдана, 0 бол гарахгүй. Шагнал нь захиалгад хэдэн элс байгаагаас хамаарна (4 = 4 ба түүнээс дээш). Магадлал = жин × үлдэгдэл, тухайн тооны элсэнд гарах шагналуудын дунд. Тэдгээр нь дуусвал бага тооны элсний шагнал гарна."
     >
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Шагнал</TableHead>
-            <TableHead>Хэд дэх худалдан авалтад</TableHead>
+            <TableHead>Хэдэн элс авахад</TableHead>
             <TableHead>Үлдэгдэл</TableHead>
             <TableHead>Жин</TableHead>
             <TableHead>Идэвхтэй</TableHead>

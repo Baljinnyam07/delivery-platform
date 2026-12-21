@@ -32,6 +32,7 @@ export type DashboardStats = {
   unpaid_amount: number;
   collected_cash: number;
   collected_transfer: number;
+  collected_qpay: number;
 };
 
 export async function getDashboardStats(range: DateRange): Promise<DashboardStats> {

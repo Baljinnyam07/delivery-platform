@@ -31,10 +31,11 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
       cancelled: acc.cancelled + d.cancelled,
       cash: acc.cash + Number(d.cash),
       transfer: acc.transfer + Number(d.transfer),
+      qpay: acc.qpay + Number(d.qpay),
     }),
-    { created: 0, delivered: 0, cancelled: 0, cash: 0, transfer: 0 },
+    { created: 0, delivered: 0, cancelled: 0, cash: 0, transfer: 0, qpay: 0 },
   );
-  const rows = days.map((d) => ({ ...d, cash: Number(d.cash), transfer: Number(d.transfer) }));
+  const rows = days.map((d) => ({ ...d, cash: Number(d.cash), transfer: Number(d.transfer), qpay: Number(d.qpay) }));
   const activeCouriers = couriers.filter((c) => c.delivered_count > 0 || Number(c.cash_collected) > 0 || Number(c.transfer_collected) > 0);
 
   return (
@@ -55,12 +56,13 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
       <div className="space-y-6">
         <DateRangePicker from={range.from} to={range.to} />
 
-        <KpiStrip>
+        <KpiStrip cols={6}>
           <Kpi label="Бүртгэсэн" value={totals.created} />
           <Kpi label="Хүргэсэн" value={totals.delivered} />
           <Kpi label="Цуцалсан" value={totals.cancelled} />
           <Kpi label="Бэлэн орлого" value={formatMNT(totals.cash)} />
           <Kpi label="Дансаар орлого" value={formatMNT(totals.transfer)} />
+          <Kpi label="QPay орлого" value={formatMNT(totals.qpay)} />
         </KpiStrip>
 
         {factories.length > 0 ? (
@@ -197,7 +199,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
                       <TableCell className="tabular text-right">{d.created}</TableCell>
                       <TableCell className="tabular text-right font-medium">{d.delivered}</TableCell>
                       <TableCell className="tabular text-right">{d.cancelled}</TableCell>
-                      <TableCell className="tabular pr-5 text-right">{formatMNT(d.cash + d.transfer)}</TableCell>
+                      <TableCell className="tabular pr-5 text-right">{formatMNT(d.cash + d.transfer + d.qpay)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

@@ -37,10 +37,11 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
           <MethodFilter />
         </div>
 
-        <KpiStrip>
-          <Kpi label="Нийт орлого" value={formatMNT(stats.collected_cash + stats.collected_transfer)} hint="Сонгосон хугацаанд" />
+        <KpiStrip cols={6}>
+          <Kpi label="Нийт орлого" value={formatMNT(stats.collected_cash + stats.collected_transfer + stats.collected_qpay)} hint="Сонгосон хугацаанд" />
           <Kpi label="Бэлэн" value={formatMNT(stats.collected_cash)} />
           <Kpi label="Дансаар" value={formatMNT(stats.collected_transfer)} />
+          <Kpi label="QPay" value={formatMNT(stats.collected_qpay)} />
           <Kpi label="Хүчингүй болсон" value={voidedCount} hint="Бүртгэлийн тоо" />
           <Kpi
             label="Төлөгдөөгүй"

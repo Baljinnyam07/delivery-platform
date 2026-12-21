@@ -5,6 +5,7 @@ import { createContext, useContext } from "react";
 export type ShellActions = {
   openCommand: () => void;
   openNewDelivery: () => void;
+  canCreateDeliveries: boolean;
 };
 
 export const ShellContext = createContext<ShellActions | null>(null);

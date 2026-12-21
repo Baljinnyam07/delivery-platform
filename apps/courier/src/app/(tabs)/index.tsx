@@ -21,13 +21,15 @@ export default function MyDeliveriesScreen() {
       refreshing={refreshing}
       onRefresh={refresh}
       action={
-        <Button
-          label="Захиалга"
-          icon="plus"
-          onPress={() => router.push("/order/new")}
-          accessibilityHint="Шинэ захиалга үүсгэнэ"
-          style={{ paddingHorizontal: 14 }}
-        />
+        courier.canCreateOrders ? (
+          <Button
+            label="Захиалга"
+            icon="plus"
+            onPress={() => router.push("/order/new")}
+            accessibilityHint="Шинэ захиалга үүсгэнэ"
+            style={{ paddingHorizontal: 14 }}
+          />
+        ) : undefined
       }
     >
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
@@ -37,7 +39,11 @@ export default function MyDeliveriesScreen() {
         <EmptyState
           icon="check-circle"
           title="Одоогоор хүргэлт алга"
-          body="“Авах” хэсгээс хүргэлт сонгох эсвэл “Захиалга” товчоор өөрөө захиалга нэмнэ үү."
+          body={
+            courier.canCreateOrders
+              ? "“Авах” хэсгээс хүргэлт сонгох эсвэл “Захиалга” товчоор өөрөө захиалга нэмнэ үү."
+              : "“Авах” хэсгээс хүргэлт сонгоно уу."
+          }
         />
       ) : null}
 

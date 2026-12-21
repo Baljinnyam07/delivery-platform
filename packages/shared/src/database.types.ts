@@ -303,14 +303,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "can_confirm_transfers": boolean,"created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
+                    "can_confirm_transfers": boolean,"can_create_deliveries": boolean,"created_at": string,"expo_push_token": string | null,"full_name": string,"id": string,"is_active": boolean,"phone": string | null,"role": Database["public"]['Enums']["user_role"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"can_create_deliveries"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name": string,"id": string,"is_active"?: boolean,"phone"?: string | null,"role": Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Update: {
-                    "can_confirm_transfers"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
+                    "can_confirm_transfers"?: boolean,"can_create_deliveries"?: boolean,"created_at"?: string,"expo_push_token"?: string | null,"full_name"?: string,"id"?: string,"is_active"?: boolean,"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -660,6 +660,7 @@ isOneToOne: false
 "set_courier_active":
 { Args: { "p_active": boolean,"p_courier_id": string }; Returns: {
               "can_confirm_transfers": boolean,
+              "can_create_deliveries": boolean,
 "created_at": string,
 "expo_push_token": string | null,
 "full_name": string,
@@ -678,6 +679,7 @@ isOneToOne: false
 "set_courier_confirms_transfers":
 { Args: { "p_courier_id": string,"p_on": boolean }; Returns: {
               "can_confirm_transfers": boolean,
+              "can_create_deliveries": boolean,
 "created_at": string,
 "expo_push_token": string | null,
 "full_name": string,

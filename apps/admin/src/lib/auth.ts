@@ -6,6 +6,8 @@ export type CurrentAdmin = {
   id: string;
   fullName: string;
   email: string | null;
+  /** False for accounts that must not create deliveries (0032). */
+  canCreateDeliveries: boolean;
 };
 
 /**
@@ -21,7 +23,7 @@ export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, full_name, role, is_active")
+    .select("id, full_name, role, is_active, can_create_deliveries")
     .eq("id", userId)
     .maybeSingle();
 
@@ -33,5 +35,6 @@ export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin> => {
     id: profile.id,
     fullName: profile.full_name,
     email: (claimsData?.claims?.email as string | undefined) ?? null,
+    canCreateDeliveries: profile.can_create_deliveries,
   };
 });

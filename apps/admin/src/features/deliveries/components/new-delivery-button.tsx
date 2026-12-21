@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 
 /** Opens the shell's single "new delivery" sheet (same one as the N shortcut). */
 export function NewDeliveryButton() {
-  const { openNewDelivery } = useShell();
+  const { openNewDelivery, canCreateDeliveries } = useShell();
+  if (!canCreateDeliveries) return null;
   return (
     <Button onClick={openNewDelivery} className="h-9">
       <PlusIcon />

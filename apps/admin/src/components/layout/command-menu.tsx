@@ -34,7 +34,8 @@ export function CommandMenu({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onNewDelivery: () => void;
+  /** Omitted for accounts that must not create deliveries. */
+  onNewDelivery?: () => void;
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -51,7 +52,7 @@ export function CommandMenu({
   );
 }
 
-function CommandBody({ onClose, onNewDelivery }: { onClose: () => void; onNewDelivery: () => void }) {
+function CommandBody({ onClose, onNewDelivery }: { onClose: () => void; onNewDelivery?: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResults>(EMPTY);
@@ -89,15 +90,19 @@ function CommandBody({ onClose, onNewDelivery }: { onClose: () => void; onNewDel
   }
 
   const actions: Shortcut[] = [
-    {
-      label: "Шинэ хүргэлт",
-      icon: PlusIcon,
-      keys: ["N"],
-      run: () => {
-        onClose();
-        onNewDelivery();
-      },
-    },
+    ...(onNewDelivery
+      ? [
+          {
+            label: "Шинэ хүргэлт",
+            icon: PlusIcon,
+            keys: ["N"],
+            run: () => {
+              onClose();
+              onNewDelivery();
+            },
+          },
+        ]
+      : []),
     { label: "Хуваарилаагүй хүргэлтүүд", icon: CircleDashedIcon, run: () => go("/deliveries?status=UNASSIGNED") },
     { label: "Төлбөр аваагүй хүргэлтүүд", icon: WalletIcon, run: () => go("/deliveries?payment=UNPAID") },
   ];

@@ -17,7 +17,7 @@ import { NAV_ITEMS, SIDEBAR_COOKIE } from "./nav-config";
 import { ShellContext } from "./shell-context";
 
 type Props = {
-  user: { fullName: string; email: string | null };
+  user: { fullName: string; email: string | null; canCreateDeliveries: boolean };
   unassignedCount: number;
   defaultCollapsed: boolean;
   products: PickerProduct[];
@@ -146,6 +146,7 @@ export function AppShell({ user, unassignedCount, defaultCollapsed, products, ch
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [commandOpen, setCommandOpen] = useState(false);
   const [newOpen, setNewOpen] = useState(false);
+  const canCreate = user.canCreateDeliveries;
   // "Ctrl" on the server and non-Apple clients, "⌘" on Apple — no hydration mismatch.
   const modKey = useSyncExternalStore(
     noopSubscribe,
@@ -189,7 +190,7 @@ export function AppShell({ user, unassignedCount, defaultCollapsed, products, ch
       if (key === "g") {
         gPending = true;
         gTimer = setTimeout(() => (gPending = false), 900);
-      } else if (key === "n") {
+      } else if (key === "n" && canCreate) {
         e.preventDefault();
         setNewOpen(true);
       } else if (key === "/") {
@@ -205,11 +206,11 @@ export function AppShell({ user, unassignedCount, defaultCollapsed, products, ch
       window.removeEventListener("keydown", onKey);
       clearTimeout(gTimer);
     };
-  }, [router, toggleCollapsed]);
+  }, [router, toggleCollapsed, canCreate]);
 
   const shell = useMemo(
-    () => ({ openCommand: () => setCommandOpen(true), openNewDelivery: () => setNewOpen(true) }),
-    [],
+    () => ({ openCommand: () => setCommandOpen(true), openNewDelivery: () => setNewOpen(true), canCreateDeliveries: canCreate }),
+    [canCreate],
   );
 
   return (
@@ -278,11 +279,13 @@ export function AppShell({ user, unassignedCount, defaultCollapsed, products, ch
 
             <div className="flex items-center gap-2 sm:ml-auto">
               <LiveIndicator />
-              <Button onClick={() => setNewOpen(true)} className="h-9 gap-2 pr-2 pl-3 max-sm:size-9 max-sm:p-0">
-                <PlusIcon />
-                <span className="max-sm:sr-only">Шинэ хүргэлт</span>
-                <kbd className="kbd border-primary-foreground/25 text-primary-foreground/70 max-sm:hidden">N</kbd>
-              </Button>
+              {canCreate ? (
+                <Button onClick={() => setNewOpen(true)} className="h-9 gap-2 pr-2 pl-3 max-sm:size-9 max-sm:p-0">
+                  <PlusIcon />
+                  <span className="max-sm:sr-only">Шинэ хүргэлт</span>
+                  <kbd className="kbd border-primary-foreground/25 text-primary-foreground/70 max-sm:hidden">N</kbd>
+                </Button>
+              ) : null}
             </div>
           </div>
         </header>
@@ -295,7 +298,7 @@ export function AppShell({ user, unassignedCount, defaultCollapsed, products, ch
         </main>
       </div>
 
-      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} onNewDelivery={() => setNewOpen(true)} />
+      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} onNewDelivery={canCreate ? () => setNewOpen(true) : undefined} />
       <DeliveryFormSheet open={newOpen} onOpenChange={setNewOpen} products={products} />
     </ShellContext>
   );

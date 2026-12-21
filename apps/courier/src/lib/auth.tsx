@@ -3,8 +3,17 @@ import { createContext, use, useCallback, useEffect, useState, type ReactNode } 
 import { unregisterPush } from "./push";
 import { supabase } from "./supabase";
 
-/** adminCourier: "Админ курьер", also confirms website bank transfers ("Данс" tab). */
-export type CourierProfile = { id: string; full_name: string; phone: string | null; adminCourier: boolean };
+/**
+ * adminCourier: "Админ курьер", also confirms website bank transfers ("Данс" tab).
+ * canCreateOrders: false hides «Захиалга» for accounts that must not create deliveries (0032).
+ */
+export type CourierProfile = {
+  id: string;
+  full_name: string;
+  phone: string | null;
+  adminCourier: boolean;
+  canCreateOrders: boolean;
+};
 
 type AuthState = {
   /** `undefined` while restoring the stored session on app start. */
@@ -24,14 +33,14 @@ type LoadResult = { profile: CourierProfile | null; error: string | null; offlin
 async function loadCourier(userId: string): Promise<LoadResult> {
   const { data, error } = await supabase
     .from("profiles")
-    .select("id, full_name, phone, role, is_active, can_confirm_transfers")
+    .select("id, full_name, phone, role, is_active, can_confirm_transfers, can_create_deliveries")
     .eq("id", userId)
     .maybeSingle();
   // A request error (no network, timeout) says nothing about the role.
   if (error) return { profile: null, error: "Холболтын алдаа. Дахин оролдоно уу.", offline: true };
   if (!data || data.role !== "COURIER") return { profile: null, error: "Зөвхөн курьерын эрхээр нэвтрэх боломжтой." };
   if (!data.is_active) return { profile: null, error: "Таны эрх идэвхгүй байна. Админтай холбогдоно уу." };
-  return { profile: { id: data.id, full_name: data.full_name, phone: data.phone, adminCourier: data.can_confirm_transfers }, error: null };
+  return { profile: { id: data.id, full_name: data.full_name, phone: data.phone, adminCourier: data.can_confirm_transfers, canCreateOrders: data.can_create_deliveries }, error: null };
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -50,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // App opened without connectivity: keep the courier signed in with what the
       // token tells us. Every read and action is still checked by RLS/RPCs.
       const meta = next.user.user_metadata as { full_name?: string; phone?: string } | undefined;
-      setProfile({ id: next.user.id, full_name: meta?.full_name ?? next.user.email ?? "", phone: meta?.phone ?? null, adminCourier: false });
+      setProfile({ id: next.user.id, full_name: meta?.full_name ?? next.user.email ?? "", phone: meta?.phone ?? null, adminCourier: false, canCreateOrders: true });
       setSession(next);
       return;
     }

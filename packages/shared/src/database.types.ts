@@ -536,7 +536,7 @@ isOneToOne: false
                            },
 "get_daily_report":
 { Args: { "p_from": string,"p_to": string }; Returns: {
-              "cancelled": number,"cash": number,"created": number,"day": string,"delivered": number,"transfer": number
+              "cancelled": number,"cash": number,"created": number,"day": string,"delivered": number,"qpay": number,"transfer": number
             }[]
                            },
 "get_dashboard_stats":

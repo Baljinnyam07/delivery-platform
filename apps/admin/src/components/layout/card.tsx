@@ -38,9 +38,15 @@ export function Card({
 }
 
 /** Row of KPI tiles. */
-export function KpiStrip({ children }: { children: ReactNode }) {
+export function KpiStrip({ children, cols = 5 }: { children: ReactNode; cols?: 5 | 6 }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
+    <div
+      className={
+        cols === 6
+          ? "grid gap-3 sm:grid-cols-3 lg:grid-cols-6"
+          : "grid gap-3 sm:grid-cols-2 lg:grid-cols-5 sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1"
+      }
+    >
       {children}
     </div>
   );

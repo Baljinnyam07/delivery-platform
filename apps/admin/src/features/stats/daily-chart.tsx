@@ -1,6 +1,6 @@
 import { formatDate, formatMNT } from "@delivery/shared";
 
-type Day = { day: string; created: number; delivered: number; cancelled: number; cash: number; transfer: number };
+type Day = { day: string; created: number; delivered: number; cancelled: number; cash: number; transfer: number; qpay: number };
 
 /** Nice round axis maximum: 0..max split into 4 steps. */
 function niceMax(value: number) {
@@ -66,7 +66,7 @@ export function DailyDeliveredChart({ days }: { days: Day[] }) {
                       <div className="flex justify-between"><dt>Хүргэсэн</dt><dd className="tabular font-medium text-foreground">{d.delivered}</dd></div>
                       <div className="flex justify-between"><dt>Бүртгэсэн</dt><dd className="tabular">{d.created}</dd></div>
                       <div className="flex justify-between"><dt>Цуцалсан</dt><dd className="tabular">{d.cancelled}</dd></div>
-                      <div className="flex justify-between"><dt>Орлого</dt><dd className="tabular">{formatMNT(Number(d.cash) + Number(d.transfer))}</dd></div>
+                      <div className="flex justify-between"><dt>Орлого</dt><dd className="tabular">{formatMNT(Number(d.cash) + Number(d.transfer) + Number(d.qpay))}</dd></div>
                     </dl>
                   </div>
                 </div>
